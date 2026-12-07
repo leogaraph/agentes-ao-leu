@@ -3,6 +3,12 @@
 Mais recente em cima. Pra atualizar o seu time sem perder o que é seu, veja
 [Atualizar pra versão nova](README.md#atualizar-pra-versão-nova).
 
+## 2026-12-07
+
+- **Skill `kaizen`** (orquestrador): antes de fechar ou limpar o contexto, cada agente salva o
+  estado, grava as lições e atualiza as próprias skills e o `CLAUDE.md`/`AGENTS.md`. Ordem
+  modelo em `coordenacao/ordens/EXEMPLO-kaizen.md`.
+
 ## 2026-11-23
 
 - **`coordenacao/`** (nova): ordem com arquivo (o herdr não autentica remetente), registro de
