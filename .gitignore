@@ -7,7 +7,7 @@ tokens.json
 
 # memória local dos agentes é pessoal
 memoria_local/*
-!memoria_local/MEMORY.md
+!memoria_local/LEIA-ME.md
 
 # sistema
 .DS_Store

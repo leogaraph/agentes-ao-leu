@@ -123,7 +123,7 @@ delegar. Não instale mais nada sem me perguntar.
 **Criar um especialista**
 ```text
 Crie um agente a partir de _template_agente/ (na raiz do repositório). Nome: <nome>.
-Escopo: <faz e não faz>. Ferramenta: <qual>. Preencha CLAUDE.md e AGENTS.md iguais,
+Escopo: <faz e não faz>. Ferramenta: <qual>. Preencha o AGENTS.md (o CLAUDE.md só importa ele),
 registre no catálogo e me mostre antes de ligar.
 ```
 
