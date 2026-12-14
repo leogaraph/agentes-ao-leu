@@ -38,7 +38,7 @@ as lacunas e tem um agente novo, já com as mesmas regras do resto do time.
 | npm | Vem junto com o Node.js | `npm -v` |
 | OpenCode CLI | O agente que vai usar este repositório | `opencode --version` |
 | Git | Baixar este repositório | `git --version` |
-| Conta de um provedor de modelo | O OpenCode precisa de um modelo pra responder | Você conecta dentro do OpenCode |
+| Modelo de IA | O OpenCode precisa de um modelo pra responder | Opcional pagar: o OpenCode traz modelos gratuitos, sem conta, chave ou cartão (veja o passo 5) |
 
 ## Instalar no Windows
 
@@ -87,8 +87,30 @@ cd meu-time
 opencode
 ```
 
-Dentro do OpenCode, digite `/connect` e escolha o provedor do seu modelo. Depois siga pra
-[Como começar](#como-começar-peça-pro-seu-agente).
+Dentro do OpenCode, digite `/models` e escolha um modelo marcado como free, por exemplo
+`deepseek-v4.1-flash-free`. Ele funciona **sem conta, sem chave e sem cartão** (testado em 14/12/2026).
+Fica grátis por tempo limitado, com limite de uso, segundo [opencode.ai/docs/zen](https://opencode.ai/docs/zen).
+Modelo gratuito pode guardar o que você manda: não envie dado pessoal nem confidencial.
+
+Quer um modelo pago (Claude, por exemplo)? É opcional: digite `/connect` e escolha o provedor.
+
+**6. (Recomendado) Ligue o pedido de licença.** Por padrão o OpenCode **não pergunta**: ele roda
+comandos e edita arquivos sozinho. Pra ele pedir licença antes, crie o arquivo `opencode.json` na
+pasta do projeto (ou `%USERPROFILE%\.config\opencode\opencode.json`, valendo pra todos) com:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "edit", "resource": "*", "effect": "ask" }
+  ]
+}
+```
+
+Regras em [opencode.ai/docs/permissions](https://opencode.ai/docs/permissions/): a última regra que casa é a que vale.
+
+Depois siga pra [Como começar](#como-começar-peça-pro-seu-agente).
 
 Prefere baixar o Node.js pelo site? https://nodejs.org/en/download (escolha o instalador LTS pro Windows).
 
@@ -102,9 +124,9 @@ Prefere baixar o Node.js pelo site? https://nodejs.org/en/download (escolha o in
 | `opencode` não é reconhecido depois do `npm install -g` | A pasta global do npm não está no PATH. Veja o caminho com `npm prefix -g` (normalmente `C:\Users\<você>\AppData\Roaming\npm`), adicione em Variáveis de Ambiente, Path, e abra o PowerShell de novo |
 | `EACCES` ou `permission denied` no `npm install -g` | Não rode como administrador por reflexo. Confira se o `npm prefix -g` aponta pra uma pasta sua (`AppData\Roaming\npm`) |
 | `/new` vira `C:/Git/new` no Git Bash | Use o PowerShell, ou `MSYS_NO_PATHCONV=1` na frente do comando |
-| O OpenCode abre e não responde | Falta conectar um modelo. Digite `/connect` |
+| O OpenCode abre e não responde | Falta escolher um modelo. Digite `/models` e escolha um free (ou `/connect`, se for usar um pago) |
 
-Não resolveu? leogaraph@gmail.com
+Não resolveu? Abra uma issue neste repositório ou fale comigo pelo perfil: https://github.com/leogaraph
 
 ## Como começar: peça pro seu agente
 
@@ -145,7 +167,7 @@ Na mão: instale o herdr e a skill, copie `orquestrador/` e, pra cada especialis
 `_template_agente/`, troque `{{NOME_AGENTE}}`, `{{ESCOPO}}` e `{{FERRAMENTAS}}` e registre no
 catálogo.
 
-Travou em algum passo ou quer esse time na sua empresa? leogaraph@gmail.com
+Travou em algum passo ou quer esse time na sua empresa? Fale comigo pelo perfil: https://github.com/leogaraph
 
 ## O que tem aqui
 
